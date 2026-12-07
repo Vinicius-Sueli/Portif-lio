@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio | Editor de Vídeo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progresso"></div>
+
+<header class="top" id="topo">
+  <div class="wrap barra">
+    <div class="logo" id="logo">Seu Nome</div>
+    <nav aria-label="Seções">
+      <a href="#sobre">Sobre</a><a href="#trabalhos">Trabalhos</a><a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <main>
+    <div class="hero">
+      <h1 id="titulo">Edição com vontade de aprender e entregar.</h1>
+      <p class="lead" data-reveal data-delay="500">Sou editor de vídeo em início de carreira. Estou construindo meu portfólio um projeto por vez e quero começar o próximo com você.</p>
+      <div data-reveal data-delay="650">
+        <a class="btn" href="#trabalhos">Ver meus trabalhos</a>
+        <a class="btn ghost" href="#contato">Falar comigo</a>
+      </div>
+
+      <div class="timeline" aria-hidden="true" data-reveal data-delay="300">
+        <div class="track"><div class="clip c1" style="flex:5"></div><div class="clip c2" style="flex:3"></div><div class="clip c4" style="flex:6"></div><div class="clip c1" style="flex:4"></div><div class="clip c3" style="flex:5"></div></div>
+        <div class="track"><div class="clip gap" style="flex:2"></div><div class="clip c3" style="flex:6"></div><div class="clip c1" style="flex:3"></div><div class="clip c2" style="flex:7"></div><div class="clip c4" style="flex:3"></div></div>
+        <div class="track"><div class="clip c4" style="flex:8"></div><div class="clip c2" style="flex:4"></div><div class="clip gap" style="flex:1"></div><div class="clip c3" style="flex:5"></div><div class="clip c1" style="flex:5"></div></div>
+        <div class="playhead"></div>
+      </div>
+    </div>
+
+    <section id="sobre">
+      <div class="sobre">
+        <div data-reveal>
+          <h2>Sobre mim</h2>
+          <p>Vou ser direto: estou começando na edição de vídeo e ainda não tenho uma lista grande de clientes. O que eu tenho é vontade de fazer bem feito, curiosidade para aprender cada técnica nova e disposição para refazer até o vídeo ficar do jeito que você imaginou.</p>
+          <p>Trabalho principalmente com vídeos curtos e propagandas, e também edito gameplay. Em cada projeto, eu combino o prazo com você antes de começar, para que ninguém seja surpreendido.</p>
+          <p>Se você procura alguém que se dedica de verdade ao seu vídeo, vamos conversar. Dar uma chance a quem está começando é também ganhar um editor que quer provar o que sabe.</p>
+        </div>
+        <div class="caixa" data-reveal data-delay="150">
+          <h3>O que eu edito</h3>
+          <ul class="chips">
+            <li style="--i:0">Vídeos curtos</li><li style="--i:1">Propagandas</li><li style="--i:2">Gameplay</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="trabalhos">
+      <h2 data-reveal>Trabalhos</h2>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+      <div class="grade" id="grade"></div>
+    </section>
+
+    <section id="contato">
+      <div class="contato" data-reveal>
+        <h2>Vamos fazer seu vídeo?</h2>
+        <p>Me conte o que você precisa, o tamanho do vídeo e para quando ele é necessário. Eu respondo e combinamos os detalhes juntos.</p>
+        <div class="email">
+          <code id="email">seuemail@exemplo.com</code>
+          <button class="btn" id="copiar" type="button">Copiar e-mail</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div id="painel">
+      <h3>Adicionar vídeos</h3>
+      <p>Os vídeos adicionados ficam salvos neste navegador, no seu computador. Para todos verem após publicar o site, use a lista VIDEOS_FIXOS no arquivo script.js.</p>
+      <div class="campos">
+        <div><label for="arq">Arquivo de vídeo</label><input type="file" id="arq" accept="video/*" multiple></div>
+        <div><label for="tit">Título</label><input type="text" id="tit" placeholder="Ex.: Propaganda de tênis"></div>
+        <div><label for="cat">Categoria</label>
+          <select id="cat"><option>Vídeo curto</option><option>Propaganda</option><option>Gameplay</option><option>Outros</option></select>
+        </div>
+      </div>
+      <button class="btn" id="add" type="button">Adicionar ao portfólio</button><span id="msg" role="status"></span>
+    </div>
+    <div class="row">
+      <span id="rodape">© Seu Nome</span>
+      <button class="link-btn" id="modo" type="button">Área do editor</button>
+    </div>
+  </footer>
+</div>
+
+<dialog id="modal" aria-label="Reprodutor de vídeo">
+  <video id="player" controls playsinline></video>
+  <div class="bar"><strong id="mtitulo"></strong><button id="fechar" type="button">Fechar</button></div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
